@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>{{ theme_get_info('name') }}</title>
+  <title>{% block title %}{% endblock %} - {{ site_name }}</title>
   <link rel="stylesheet" href="{{ theme_static('style.css') }}">
 </head>
 <body>
     <nav>
-        {% if session.get('username') %}
-            Logged in as {{ session['username'] }} | <a href="{{ url_for('login.logout') }}">Logout</a>
+        <a href="{{ url_for('page.view') }}">{{ site_name }}</a> |
+        {% if current_user.is_authenticated %}
+            Logged in as {{ current_user.username }} | <a href="{{ url_for('login.logout') }}">Logout</a>
         {% else %}
             <a href="{{ url_for('login.login') }}">Login</a>
         {% endif %}

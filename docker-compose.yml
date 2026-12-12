@@ -1,11 +1,10 @@
 services:
-
-  pyki:
-    build: pyki/docker
-    user: 1000:1000
+  pie:
+    build: .
+    # Run as your host user so the bind-mounted ./data stays writable/yours.
+    user: "${UID:-1000}:${GID:-1000}"
     ports:
-      - "5000:5000"
+      - "8000:8000"
     volumes:
-      - ./pyki/src/:/app
-    environment:
-      - FLASK_APP=/app/app.py
+      - ./data:/data
+    # First user: docker compose run --rm pie pie-wiki user add admin -g admin

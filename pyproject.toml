@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.24", "hatch-vcs>=0.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pie-wiki"
+description = "A file-based wiki: Markdown pages in folders, no database."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "flask>=3.0",
+    "flask-login>=0.6.3",
+    "flask-themes2>=1.0",
+    "markdown>=3.5",
+    "nh3>=0.2.14",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+server = ["gunicorn>=22"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pie-wiki = "pie_wiki.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/pie-wiki/pie"
+Issues = "https://github.com/pie-wiki/pie/issues"
+
+# Version from git tags: v1.2.3 on a commit -> 1.2.3; commits after it ->
+# 1.2.4.devN+g<sha>. Builds without git (e.g. inside Docker) take the version
+# from SETUPTOOLS_SCM_PRETEND_VERSION.
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pie_wiki"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

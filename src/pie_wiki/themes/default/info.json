@@ -1,0 +1,8 @@
+{
+  "application": "pie_wiki",
+  "identifier": "default",
+  "name": "Default Theme",
+  "author": "Pie Wiki",
+  "description": "The default theme for Pie.",
+  "doctype": "html5"
+}

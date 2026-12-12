@@ -1,0 +1,76 @@
+# Pie on Kubernetes: one pod, one volume. Apply with
+#   kubectl apply -n pie -f deploy/kubernetes.yaml
+# then create the first user:
+#   kubectl exec -n pie -it deploy/pie -- pie-wiki user add admin -g admin
+#
+# Image tags: :dev (dev branch), :latest (master), :1.2.3 (releases).
+# GHCR packages start private: either make the package public on GitHub, or
+# create a pull secret and uncomment imagePullSecrets below.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pie-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pie
+spec:
+  # One replica: data lives on a ReadWriteOnce volume, and the passwd/perms
+  # caches are per process. Recreate so the old pod releases the volume first.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: pie}
+  template:
+    metadata:
+      labels: {app: pie}
+    spec:
+      # imagePullSecrets: [{name: ghcr}]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001          # makes the volume writable by the app user
+      containers:
+        - name: pie
+          image: ghcr.io/pie-wiki/pie:dev
+          imagePullPolicy: Always   # :dev is a moving tag
+          ports:
+            - {name: http, containerPort: 8000}
+          env:
+            # Optional: set the session key from a Secret instead of letting
+            # the app generate one into the volume.
+            # - name: PIE_SECRET_KEY
+            #   valueFrom: {secretKeyRef: {name: pie, key: secret-key}}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          readinessProbe:
+            httpGet: {path: /_health, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /_health, port: http}
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: pie-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pie
+spec:
+  selector: {app: pie}
+  ports:
+    - {name: http, port: 80, targetPort: http}

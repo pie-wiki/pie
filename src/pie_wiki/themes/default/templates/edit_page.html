@@ -1,0 +1,14 @@
+{% extends theme('layout.html') %}
+
+{% block title %}Editing {{ title }}{% endblock %}
+
+{% block content %}
+{% include theme('_breadcrumbs.html') %}
+<h1>Editing {{ title }}</h1>
+<form method="post">
+    <textarea id="content" name="content" rows="20" cols="80">{{ content }}</textarea>
+    <br>
+    <input type="submit" value="Save">
+    <a href="{{ url_for('page.view', path=path) }}">Cancel</a>
+</form>
+{% endblock %}
