@@ -110,3 +110,7 @@ docker-compose.yml
 ## Contributing
 
 Issues and pull requests are welcome at <https://github.com/pie-wiki/pie>.
+
+## License
+
+Pie Wiki is released under the [MIT License](LICENSE).
