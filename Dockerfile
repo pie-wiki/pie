@@ -25,9 +25,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIE_DATA_DIR=/data
 
 COPY --from=build /dist/*.whl /tmp/
+# /home/pie is writable by any UID (gunicorn keeps its control socket in
+# $HOME), so `docker run -u` and compose `user:` work.
 RUN pip install --no-cache-dir "$(ls /tmp/*.whl)[server]" && rm /tmp/*.whl \
  && useradd --system --uid 10001 --create-home --home-dir /home/pie pie \
- && mkdir /data && chown pie /data
+ && mkdir /data && chown pie /data \
+ && chmod 1777 /home/pie
 
 USER 10001
 WORKDIR /data

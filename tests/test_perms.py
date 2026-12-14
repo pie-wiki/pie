@@ -25,8 +25,8 @@ def test_nearest_perms_wins_per_action(client_for, pages):
 
 def test_hidden_children_not_listed(client_for, pages):
     setup_hr(pages)
-    assert b">HR<" not in client_for("eve").get("/").data
-    assert b">HR<" in client_for("hr1").get("/").data
+    assert b'href="/HR"' not in client_for("eve").get("/").data
+    assert b'href="/HR"' in client_for("hr1").get("/").data
 
 
 def test_deny_entry(client_for, pages):

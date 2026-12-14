@@ -1,5 +1,106 @@
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
-  background-color: #f0f0f0;
-  color: #333;
-  font-family: sans-serif;
+  margin: 0;
+  background: #f6f6f4;
+  color: #2b2b2b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: #1f5fa8; }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #e2e2de;
+}
+.site-name { font-weight: 700; text-decoration: none; color: inherit; }
+.user-nav { font-size: 0.9rem; color: #666; }
+
+main {
+  max-width: 50rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Breadcrumb trail and page actions: small, above the page. */
+.page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: #777;
+}
+.breadcrumbs a { color: inherit; }
+.breadcrumbs .sep { margin: 0 0.4rem; color: #bbb; }
+.actions { margin: 0; }
+.actions a + a { margin-left: 1rem; }
+
+.content, .subpages {
+  background: #fff;
+  border: 1px solid #e2e2de;
+  border-radius: 6px;
+  padding: 1.5rem 2rem;
+}
+.content > :first-child { margin-top: 0; }
+.content > :last-child { margin-bottom: 0; }
+.content h1 { font-size: 1.9rem; line-height: 1.25; }
+.content pre {
+  background: #f3f3f0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 4px;
+}
+.content code { font-size: 0.9em; }
+.content img { max-width: 100%; }
+.content table { border-collapse: collapse; }
+.content th, .content td { border: 1px solid #ddd; padding: 0.3rem 0.6rem; }
+
+.subpages { margin-top: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+.subpages h2 { margin: 0 0 0.25rem; font-size: 1rem; }
+.subpages ul { margin: 0; }
+
+.page-form, .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.page-form h1, .login-form h1 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+.login-form { max-width: 22rem; margin: 3rem auto; }
+
+label { font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; }
+label.check { font-weight: normal; display: flex; gap: 0.4rem; align-items: center; }
+input[type=text], input[type=password], textarea {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+}
+textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
+.form-actions { display: flex; gap: 1rem; align-items: center; margin-top: 0.75rem; }
+input[type=submit] {
+  font: inherit;
+  padding: 0.45rem 1.2rem;
+  border: 0;
+  border-radius: 4px;
+  background: #1f5fa8;
+  color: #fff;
+  cursor: pointer;
+}
+.error { color: #b3261e; margin: 0; }
+.notice {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  background: #fff8e1;
+  border: 1px solid #f0dfa8;
+  border-radius: 4px;
+  font-size: 0.9rem;
 }

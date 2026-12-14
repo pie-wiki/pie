@@ -9,7 +9,8 @@ PASSWORD = "pw-for-tests"
 
 @pytest.fixture
 def app(tmp_path, monkeypatch):
-    for var in ("PIE_SECRET_KEY", "PIE_CONFIG", "PIE_PASSWD_FILE"):
+    for var in ("PIE_SECRET_KEY", "PIE_CONFIG", "PIE_PASSWD_FILE",
+                "PIE_ADMIN_USER", "PIE_ADMIN_PASSWORD"):
         monkeypatch.delenv(var, raising=False)
     app = create_app(str(tmp_path / "data"))
     app.config["TESTING"] = True
@@ -17,6 +18,10 @@ def app(tmp_path, monkeypatch):
     users.add_user("root", PASSWORD, ["admin"])
     users.add_user("hr1", PASSWORD, ["hr"])
     users.add_user("eve", PASSWORD)
+    # Sample pages for the tests (the shipped seed is just the front page).
+    pages = app.extensions["pie_perms"].root
+    write(pages, "main/index.md", "Main space")
+    write(pages, "main/SomePage/index.md", "Some page")
     return app
 
 

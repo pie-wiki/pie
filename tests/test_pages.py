@@ -6,7 +6,18 @@ from conftest import write
 def test_seeded_home_page(client_for):
     r = client_for().get("/")
     assert r.status_code == 200
-    assert b"main" in r.data
+    assert b"Welcome to Pie Wiki" in r.data
+    assert b">main<" in r.data  # subpages are listed
+
+
+def test_title_not_repeated(client_for, pages):
+    # The page's own "# Heading" is the title; the template adds none.
+    html = client_for().get("/").get_data(as_text=True)
+    assert html.count("<h1") == 1
+    # A page with no heading of its own gets its name as the title.
+    write(pages, "main/Plain/index.md", "just text")
+    html = client_for().get("/main/Plain").get_data(as_text=True)
+    assert html.count("<h1") == 1 and "<h1>Plain</h1>" in html
 
 
 def test_health(client_for):

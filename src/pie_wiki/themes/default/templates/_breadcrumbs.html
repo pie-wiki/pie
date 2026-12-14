@@ -1,4 +1,4 @@
-<nav class="breadcrumbs">
+<nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="{{ url_for('page.view') }}">{{ site_name }}</a>
-  {% for name, crumb in crumbs %} / <a href="{{ url_for('page.view', path=crumb) }}">{{ name }}</a>{% endfor %}
+  {%- for name, crumb in crumbs %}<span class="sep">/</span><a href="{{ url_for('page.view', path=crumb) }}">{{ name }}</a>{% endfor %}
 </nav>

@@ -1,6 +1,6 @@
 from urllib.parse import urlsplit
 
-from flask import Blueprint, request, redirect, url_for
+from flask import Blueprint, current_app, request, redirect, url_for
 from flask_login import login_user, logout_user
 
 from .. import auth
@@ -29,7 +29,11 @@ def login():
             login_user(user, remember=bool(request.form.get('remember')))
             return redirect(_safe_next(request.args.get('next')) or url_for('page.view'))
         error = 'Invalid credentials. Please try again.'
-    return render('login.html', error=error)
+    # On a new install with only the local user file, explain how to make
+    # the first account instead of showing a login nobody can use.
+    no_users = (len(auth.backends()) == 1
+                and not current_app.extensions['pie_passwd'].list_users())
+    return render('login.html', error=error, no_users=no_users)
 
 
 @login_bp.route('/_logout')

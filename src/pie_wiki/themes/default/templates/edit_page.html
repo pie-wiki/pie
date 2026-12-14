@@ -3,12 +3,14 @@
 {% block title %}Editing {{ title }}{% endblock %}
 
 {% block content %}
-{% include theme('_breadcrumbs.html') %}
-<h1>Editing {{ title }}</h1>
-<form method="post">
-    <textarea id="content" name="content" rows="20" cols="80">{{ content }}</textarea>
-    <br>
+<div class="page-bar">{% include theme('_breadcrumbs.html') %}</div>
+<form method="post" class="page-form">
+  <h1>Editing {{ title }}</h1>
+  <label for="content">Content (Markdown)</label>
+  <textarea id="content" name="content" rows="24">{{ content }}</textarea>
+  <div class="form-actions">
     <input type="submit" value="Save">
     <a href="{{ url_for('page.view', path=path) }}">Cancel</a>
+  </div>
 </form>
 {% endblock %}

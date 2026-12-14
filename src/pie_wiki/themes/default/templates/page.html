@@ -3,22 +3,34 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block content %}
-{% include theme('_breadcrumbs.html') %}
-<h1>{{ title }}</h1>
-{% if exists %}
+<div class="page-bar">
+  {% include theme('_breadcrumbs.html') %}
+  {% if exists %}
   <p class="actions">
     {% if can('edit', path) %}<a href="{{ url_for('page.edit', path=path) }}">Edit</a>{% endif %}
     {% if can('create', path) %}<a href="{{ url_for('page.new', path=path) }}">New subpage</a>{% endif %}
   </p>
-  <div class="content">{{ content|safe }}</div>
+  {% endif %}
+</div>
+{% if exists %}
+  <article class="content">
+    {# A page's own "# Heading" is its title; only add one if it has none. #}
+    {% if not content.lstrip().startswith('<h1') %}<h1>{{ title }}</h1>{% endif %}
+    {{ content|safe }}
+  </article>
   {% if children %}
-  <h2>Subpages</h2>
-  <ul>
-    {% for name, child in children %}<li><a href="{{ url_for('page.view', path=child) }}">{{ name }}</a></li>{% endfor %}
-  </ul>
+  <section class="subpages">
+    <h2>Subpages</h2>
+    <ul>
+      {% for name, child in children %}<li><a href="{{ url_for('page.view', path=child) }}">{{ name }}</a></li>{% endfor %}
+    </ul>
+  </section>
   {% endif %}
 {% else %}
-  <p>This page doesn't exist yet.
-  {% if can_create %}<a href="{{ url_for('page.new', path=parent, title=title) }}">Create it</a>.{% endif %}</p>
+  <article class="content">
+    <h1>{{ title }}</h1>
+    <p>This page doesn't exist yet.
+    {% if can_create %}<a href="{{ url_for('page.new', path=parent, title=title) }}">Create it</a>.{% endif %}</p>
+  </article>
 {% endif %}
 {% endblock %}

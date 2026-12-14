@@ -10,6 +10,7 @@ All state lives in one data directory ($PIE_DATA_DIR, default ./data):
 
 so a container needs exactly one volume, mounted at the data directory.
 """
+import logging
 import os
 import secrets
 import shutil
@@ -26,6 +27,8 @@ from .funcs.login import login_bp
 from .funcs.page import page_bp
 
 SEED_DIR = os.path.join(os.path.dirname(__file__), 'seed')
+
+log = logging.getLogger(__name__)
 
 # Defence in depth behind the HTML sanitiser: no inline or third-party script
 # may run, even if something got past it. Images may come from https sites so
@@ -92,6 +95,25 @@ def load_secret_key(path):
         return key
 
 
+def bootstrap_admin(passwd_backend):
+    """Create the first admin from $PIE_ADMIN_USER / $PIE_ADMIN_PASSWORD, so a
+    new wiki can be logged into without running the CLI. An existing user of
+    that name is left alone: change passwords with `pie-wiki user passwd`."""
+    password = os.environ.get('PIE_ADMIN_PASSWORD')
+    if not password:
+        return
+    username = os.environ.get('PIE_ADMIN_USER') or 'admin'
+    if passwd_backend.get_user(username) is not None:
+        return
+    try:
+        passwd_backend.add_user(username, password, ['admin'])
+    except ValueError as e:  # bad name, or another process just created it
+        if passwd_backend.get_user(username) is None:
+            raise ValueError(f'PIE_ADMIN_USER: {e}') from e
+    else:
+        log.warning('Created admin user %r from PIE_ADMIN_PASSWORD.', username)
+
+
 def create_app(data_path=None):
     data_path = os.path.abspath(data_path or data_dir())
     seed_data_dir(data_path)
@@ -116,6 +138,7 @@ def create_app(data_path=None):
     passwd_backend = PasswdFileBackend(app.config['PASSWD_FILE'])
     auth.register_backend(passwd_backend, app)
     app.extensions['pie_passwd'] = passwd_backend
+    bootstrap_admin(passwd_backend)
     app.cli.add_command(user_cli)
 
     login_manager = LoginManager()
