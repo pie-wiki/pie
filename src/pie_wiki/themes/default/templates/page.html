@@ -1,0 +1,24 @@
+{% extends theme('layout.html') %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% include theme('_breadcrumbs.html') %}
+<h1>{{ title }}</h1>
+{% if exists %}
+  <p class="actions">
+    {% if can('edit', path) %}<a href="{{ url_for('page.edit', path=path) }}">Edit</a>{% endif %}
+    {% if can('create', path) %}<a href="{{ url_for('page.new', path=path) }}">New subpage</a>{% endif %}
+  </p>
+  <div class="content">{{ content|safe }}</div>
+  {% if children %}
+  <h2>Subpages</h2>
+  <ul>
+    {% for name, child in children %}<li><a href="{{ url_for('page.view', path=child) }}">{{ name }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+{% else %}
+  <p>This page doesn't exist yet.
+  {% if can_create %}<a href="{{ url_for('page.new', path=parent, title=title) }}">Create it</a>.{% endif %}</p>
+{% endif %}
+{% endblock %}
