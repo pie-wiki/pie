@@ -1,5 +1,10 @@
 __pycache__/
-*.py[cod]
+*.pyc
+/dist/
+/build/
+*.egg-info/
 .venv/
 venv/
-.env
+.pytest_cache/
+# Wiki data (pages, users, secret key): never commit
+/data/

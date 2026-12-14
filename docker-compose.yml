@@ -1,14 +1,15 @@
 services:
   pie:
-    image: ghcr.io/pie-wiki/pie:latest
     build: .
+    # Run as your host user so ./data stays writable and owned by you.
+    # Create ./data first (see README), or Docker makes it owned by root.
+    user: "${UID:-1000}:${GID:-1000}"
     ports:
-      - "5000:5000"
+      - "8000:8000"
     volumes:
-      # Pages are kept on the host, so edits survive rebuilds.
-      - ./src/pages:/app/pages
+      - ./data:/data
     environment:
-      - PIE_SECRET_KEY=${PIE_SECRET_KEY:-}
+      # Creates this admin account on first start (see README).
       - PIE_ADMIN_USER=${PIE_ADMIN_USER:-admin}
-      - PIE_ADMIN_PASSWORD=${PIE_ADMIN_PASSWORD:-admin}
+      - PIE_ADMIN_PASSWORD=${PIE_ADMIN_PASSWORD:-}
     restart: unless-stopped

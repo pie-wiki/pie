@@ -6,10 +6,16 @@
 <form method="post" class="login-form">
   <h1>Log in</h1>
   {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if no_users %}
+  <p class="notice">There are no accounts yet. Create one by starting the wiki with
+    <code>PIE_ADMIN_USER</code> and <code>PIE_ADMIN_PASSWORD</code> set, or run
+    <code>pie-wiki user add admin -g admin</code>.</p>
+  {% endif %}
   <label for="username">Username</label>
   <input type="text" id="username" name="username" autocomplete="username" required autofocus>
   <label for="password">Password</label>
   <input type="password" id="password" name="password" autocomplete="current-password" required>
+  <label class="check"><input type="checkbox" name="remember"> Remember me</label>
   <div class="form-actions">
     <input type="submit" value="Log in">
   </div>

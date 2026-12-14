@@ -1,17 +1,16 @@
 {% extends theme('layout.html') %}
 
-{% block title %}Edit {{ page }}{% endblock %}
+{% block title %}Editing {{ title }}{% endblock %}
 
 {% block content %}
-<div class="page-bar">
-  {% with crumb='Edit' %}{% include theme('_breadcrumb.html') %}{% endwith %}
-</div>
+<div class="page-bar">{% include theme('_breadcrumbs.html') %}</div>
 <form method="post" class="page-form">
+  <h1>Editing {{ title }}</h1>
   <label for="content">Content (Markdown)</label>
   <textarea id="content" name="content" rows="24">{{ content }}</textarea>
   <div class="form-actions">
     <input type="submit" value="Save">
-    <a href="{{ url_for('page.render_markdown', space=space, page=page) }}">Cancel</a>
+    <a href="{{ url_for('page.view', path=path) }}">Cancel</a>
   </div>
 </form>
 {% endblock %}

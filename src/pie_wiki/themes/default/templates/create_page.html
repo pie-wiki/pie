@@ -1,0 +1,19 @@
+{% extends theme('layout.html') %}
+
+{% block title %}New page{% endblock %}
+
+{% block content %}
+<div class="page-bar">{% include theme('_breadcrumbs.html') %}</div>
+<form method="post" class="page-form">
+  <h1>New page{% if path %} under {{ crumbs[-1][0] }}{% endif %}</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" value="{{ title }}" required>
+  <label for="content">Content (Markdown)</label>
+  <textarea id="content" name="content" rows="24">{{ content }}</textarea>
+  <div class="form-actions">
+    <input type="submit" value="Create">
+    <a href="{{ url_for('page.view', path=path) }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

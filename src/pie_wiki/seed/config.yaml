@@ -1,0 +1,31 @@
+# Pie site configuration. Anything left out uses the built-in default
+# (see settings.py).
+
+site_name: Pie Wiki
+theme: default
+pages_dir: pages          # relative to the data directory, or absolute
+
+# Users matching any of these may do anything, anywhere.
+superusers: ["@admin"]
+
+# Site-wide default permissions. A perms.yaml in a page folder overrides any
+# action it names, for that page and everything below it; the nearest
+# perms.yaml that names an action wins.
+#
+# Principals, checked in order, first match wins, no match = deny:
+#   "*"         anyone, including anonymous visitors
+#   "@*"        any logged-in user
+#   "@editors"  members of group "editors"
+#   "alice"     the user alice
+#   "!..."      prefix any of the above to deny instead
+#
+# Example pages/HR/perms.yaml, making the HR space private:
+#   read: ["@hr"]
+#   edit: ["@hr"]
+#   create: ["@hr"]
+permissions:
+  read: ["*"]
+  create: ["@*"]          # create = make subpages of a page
+  edit: ["@*"]
+  delete: ["@admin"]
+  admin: ["@admin"]       # admin = change a page's perms.yaml

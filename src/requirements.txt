@@ -1,5 +1,0 @@
-flask>=2.2
-flask-login>=0.6
-flask-themes2>=1.0
-markdown>=3.4
-gunicorn>=21
