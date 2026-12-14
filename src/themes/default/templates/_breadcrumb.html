@@ -1,0 +1,6 @@
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <span>{{ space }}</span>
+  {% if page %}<span class="sep">/</span>
+  <a href="{{ url_for('page.render_markdown', space=space, page=page) }}">{{ page }}</a>{% endif %}
+  {% if crumb %}<span class="sep">/</span> <span>{{ crumb }}</span>{% endif %}
+</nav>

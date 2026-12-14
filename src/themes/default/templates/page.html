@@ -1,8 +1,16 @@
 {% extends theme('layout.html') %}
 
-{% block title %}{{ page }} - {{ space }}{% endblock %}
+{% block title %}{{ page }}{% endblock %}
 
 {% block content %}
-<h2>{{ page }} ({{ space }})</h2>
-<div>{{ content|safe }}</div>
+<div class="page-bar">
+  {% include theme('_breadcrumb.html') %}
+  {% if current_user.is_authenticated %}
+  <div class="page-actions">
+    <a href="{{ url_for('page.edit_page', space=space, page=page) }}">Edit</a>
+    <a href="{{ url_for('page.create_page', space=space) }}">New page</a>
+  </div>
+  {% endif %}
+</div>
+<article class="page-content">{{ content|safe }}</article>
 {% endblock %}

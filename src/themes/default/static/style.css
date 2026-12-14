@@ -1,5 +1,84 @@
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
-  background-color: #f0f0f0;
-  color: #333;
-  font-family: sans-serif;
+  margin: 0;
+  background: #f6f6f4;
+  color: #2b2b2b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
 }
+
+a { color: #1f5fa8; }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #e2e2de;
+}
+.site-name { font-weight: 700; text-decoration: none; color: inherit; }
+.user-nav { font-size: 0.9rem; color: #666; }
+
+main {
+  max-width: 50rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.page-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: #777;
+}
+.breadcrumb a { color: inherit; }
+.breadcrumb .sep { margin: 0 0.35rem; color: #bbb; }
+.page-actions a { margin-left: 1rem; }
+
+.page-content {
+  background: #fff;
+  border: 1px solid #e2e2de;
+  border-radius: 6px;
+  padding: 1.5rem 2rem;
+}
+.page-content > :first-child { margin-top: 0; }
+.page-content pre {
+  background: #f3f3f0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 4px;
+}
+.page-content code { font-size: 0.9em; }
+
+.page-form, .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.login-form { max-width: 20rem; margin: 3rem auto; }
+.login-form h1 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+
+label { font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; }
+input[type=text], input[type=password], textarea {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+}
+textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
+.form-actions { display: flex; gap: 1rem; align-items: center; margin-top: 0.75rem; }
+input[type=submit] {
+  font: inherit;
+  padding: 0.45rem 1.2rem;
+  border: 0;
+  border-radius: 4px;
+  background: #1f5fa8;
+  color: #fff;
+  cursor: pointer;
+}
+.error { color: #b3261e; margin: 0; }

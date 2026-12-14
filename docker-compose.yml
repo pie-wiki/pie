@@ -1,11 +1,14 @@
 services:
-
-  pyki:
-    build: pyki/docker
-    user: 1000:1000
+  pie:
+    build: .
+    user: "1000:1000"
     ports:
       - "5000:5000"
     volumes:
-      - ./pyki/src/:/app
+      # Pages are kept on the host, so edits survive rebuilds.
+      - ./src/pages:/app/pages
     environment:
-      - FLASK_APP=/app/app.py
+      - PIE_SECRET_KEY=${PIE_SECRET_KEY:-}
+      - PIE_ADMIN_USER=${PIE_ADMIN_USER:-admin}
+      - PIE_ADMIN_PASSWORD=${PIE_ADMIN_PASSWORD:-admin}
+    restart: unless-stopped

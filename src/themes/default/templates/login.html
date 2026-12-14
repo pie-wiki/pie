@@ -1,17 +1,17 @@
 {% extends theme('layout.html') %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Log in{% endblock %}
 
 {% block content %}
-<h2>Login</h2>
-<form method="post">
-    <label>Username:</label><br>
-    <input type="text" name="username"><br><br>
-    <label>Password:</label><br>
-    <input type="password" name="password"><br><br>
-    <input type="submit" value="Login">
+<form method="post" class="login-form">
+  <h1>Log in</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" autocomplete="current-password" required>
+  <div class="form-actions">
+    <input type="submit" value="Log in">
+  </div>
 </form>
-{% if error %}
-<p style="color:red;">{{ error }}</p>
-{% endif %}
 {% endblock %}

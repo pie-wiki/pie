@@ -1,16 +1,17 @@
 {% extends theme('layout.html') %}
 
+{% block title %}Edit {{ page }}{% endblock %}
+
 {% block content %}
-<form method="post">
-    {% if error %}
-        <p style="color:red;">{{ error }}</p>
-    {% endif %}
-    <label for="page_name">Page Name:</label>
-    <input type="text" id="page_name" name="page_name" required>
-    <br>
-    <label for="content">Content:</label>
-    <textarea id="content" name="content" rows="10" cols="80">{{ content }}</textarea>
-    <br>
+<div class="page-bar">
+  {% with crumb='Edit' %}{% include theme('_breadcrumb.html') %}{% endwith %}
+</div>
+<form method="post" class="page-form">
+  <label for="content">Content (Markdown)</label>
+  <textarea id="content" name="content" rows="24">{{ content }}</textarea>
+  <div class="form-actions">
     <input type="submit" value="Save">
+    <a href="{{ url_for('page.render_markdown', space=space, page=page) }}">Cancel</a>
+  </div>
 </form>
 {% endblock %}

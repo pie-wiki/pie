@@ -1,39 +1,44 @@
-from flask import Flask, g
-from flask_themes2 import Themes, get_theme, render_theme_template
-from flask_login   import LoginManager, UserMixin
-from funcs.login import login_bp
+import logging
+import os
+import secrets
+
+from flask import Flask, redirect, url_for
+from flask_login import LoginManager
+from flask_themes2 import Themes
+
+from funcs.login import User, login_bp
 from funcs.page import page_bp
 
-app = Flask(__name__)
-app.secret_key = 'your_secret_key'
-Themes(app, app_identifier="your_project")
+DEFAULT_SPACE = os.environ.get('PIE_DEFAULT_SPACE', 'main')
+DEFAULT_PAGE = os.environ.get('PIE_DEFAULT_PAGE', 'Home')
 
-# Login Logic Handling
+app = Flask(__name__)
+
+app.secret_key = os.environ.get('PIE_SECRET_KEY')
+if not app.secret_key:
+    app.secret_key = secrets.token_hex(32)
+    logging.warning('PIE_SECRET_KEY is not set; using a random key. '
+                    'Logins will not survive a restart.')
+
+Themes(app, app_identifier='pie')
+
 login_manager = LoginManager()
 login_manager.init_app(app)
-login_manager.login_view = 'login'
+login_manager.login_view = 'login.login'
 
-class User(UserMixin):
-    def __init__(self, id):
-        self.id = id
-
-    def get_id(self):
-        return self.id
 
 @login_manager.user_loader
 def load_user(user_id):
     return User(user_id)
 
 
-def get_current_theme():
-    return get_theme('default')
-
 @app.route('/')
 def index():
-    return render_theme_template(get_current_theme(), 'index.html')
+    return redirect(url_for('page.render_markdown', space=DEFAULT_SPACE, page=DEFAULT_PAGE))
+
 
 app.register_blueprint(login_bp)
 app.register_blueprint(page_bp)
 
 if __name__ == '__main__':
-    app.run(host="0.0.0.0", debug=True)
+    app.run(host='0.0.0.0', debug=os.environ.get('FLASK_DEBUG') == '1')
