@@ -11,7 +11,36 @@ A starter page, `main/Home`, ships with the wiki and is what the front page open
 
 ## Quick start (Docker)
 
-You need [Docker](https://docs.docker.com/get-docker/) with Compose.
+You need [Docker](https://docs.docker.com/get-docker/). A ready-made image is published at `ghcr.io/pie-wiki/pie` for `linux/amd64` and `linux/arm64` (including Raspberry Pi).
+
+### Option 1: run the prebuilt image
+
+```sh
+docker run -d --name pie -p 5000:5000 \
+  -e PIE_ADMIN_USER=admin \
+  -e PIE_ADMIN_PASSWORD=choose-a-strong-password \
+  -e PIE_SECRET_KEY=paste-a-long-random-string-here \
+  -v pie-pages:/app/pages \
+  --restart unless-stopped \
+  ghcr.io/pie-wiki/pie:latest
+```
+
+Open <http://localhost:5000>, click **Log in**, and start editing the Home page.
+
+Your pages are kept in the `pie-pages` Docker volume, which starts with the Home page and survives upgrades. To upgrade, pull the new image and recreate the container:
+
+```sh
+docker pull ghcr.io/pie-wiki/pie:latest
+docker rm -f pie
+```
+
+Then run the `docker run` command above again.
+
+You can generate a secret key with `python3 -c "import secrets; print(secrets.token_hex(32))"`.
+
+### Option 2: Docker Compose, with pages in a folder you can see
+
+Use this if you want the pages as plain files on the host, for example to keep them in git.
 
 1. Clone the repository:
 
@@ -28,9 +57,14 @@ You need [Docker](https://docs.docker.com/get-docker/) with Compose.
    PIE_SECRET_KEY=paste-a-long-random-string-here
    ```
 
-   You can generate a secret key with `python3 -c "import secrets; print(secrets.token_hex(32))"`.
+3. Start the wiki with the prebuilt image:
 
-3. Start the wiki:
+   ```sh
+   docker compose pull
+   docker compose up -d
+   ```
+
+   Or build the image from your checkout instead (for example after changing the code or theme):
 
    ```sh
    docker compose up -d --build
@@ -38,9 +72,7 @@ You need [Docker](https://docs.docker.com/get-docker/) with Compose.
 
 4. Open <http://localhost:5000>, click **Log in**, and start editing the Home page.
 
-Pages are stored in `src/pages/` on the host (mounted into the container), so they survive rebuilds.
-
-The container runs as an unprivileged user with UID 1000, which needs write access to `src/pages/`. If saving a page fails with a server error, and your own UID isn't 1000, give it access:
+Pages are stored in `src/pages/` on the host. The container runs as an unprivileged user with UID 1000, which needs write access to that folder. If saving a page fails with a server error and your own UID isn't 1000, give it access:
 
 ```sh
 sudo chown -R 1000:1000 src/pages
@@ -97,8 +129,9 @@ src/
   funcs/page.py          View, edit and create pages
   pages/                 Your content: one folder per space
   themes/default/        Templates and CSS for the default theme
-Dockerfile
+Dockerfile               Container image
 docker-compose.yml
+.github/workflows/       Builds the image and publishes it to ghcr.io
 ```
 
 ## Security notes

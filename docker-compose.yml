@@ -1,5 +1,6 @@
 services:
   pie:
+    image: ghcr.io/pie-wiki/pie:latest
     build: .
     ports:
       - "5000:5000"
