@@ -38,7 +38,13 @@ You need [Docker](https://docs.docker.com/get-docker/) with Compose.
 
 4. Open <http://localhost:5000>, click **Log in**, and start editing the Home page.
 
-Pages are stored in `src/pages/` on the host (mounted into the container), so they survive rebuilds. The container runs as user `1000:1000`; that user needs write access to `src/pages/`.
+Pages are stored in `src/pages/` on the host (mounted into the container), so they survive rebuilds.
+
+The container runs as an unprivileged user with UID 1000, which needs write access to `src/pages/`. If saving a page fails with a server error, and your own UID isn't 1000, give it access:
+
+```sh
+sudo chown -R 1000:1000 src/pages
+```
 
 ## Running without Docker
 
